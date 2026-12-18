@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Should I Set Aside for Taxes? Free 1099 Calculator | 1099 Set-Aside</title>
+<meta name="claude:search" content="A free, friendly calculator that tells freelancers, gig drivers, online sellers and creators how much of each payout to put aside for federal taxes. Drag a slider to see the split of your next payout, your quarterly payment and the next IRS due date. Also called a 1099 tax set-aside or quarterly estimated tax calculator.">
+<meta name="description" content="Paid by apps or clients? Find out how much of each payout to put aside for taxes, your quarterly payment, and when it's due. Free, no sign-up, 2026 and 2027 tax years.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How much should I set aside for taxes?">
+<meta property="og:description" content="A free calculator for freelancers, gig workers and creators. See how much of each payout to put aside, and when to pay.">
+<meta property="og:site_name" content="1099 Set-Aside">
+<meta property="og:url" content="https://setaside1099.github.io/">
+<link rel="canonical" href="https://setaside1099.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should I set aside for taxes if I'm a freelancer?","acceptedAnswer":{"@type":"Answer","text":"For many people it lands somewhere around 15 to 30 percent of profit for federal tax, and more once state tax is added. Your own number depends on your profit, filing status and any job income, which is what the calculator works out."}},
+{"@type":"Question","name":"When are quarterly taxes due?","acceptedAnswer":{"@type":"Answer","text":"For the 2027 tax year: April 15, 2027, June 15, 2027, September 15, 2027 and January 18, 2028. The last payment for 2026 is due January 15, 2027."}},
+{"@type":"Question","name":"Do I have to pay tax if I never got a 1099?","acceptedAnswer":{"@type":"Answer","text":"Yes. The form only reports payments to the IRS. The income is taxable either way, so keep your own record of what came in."}},
+{"@type":"Question","name":"What is self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"It's Social Security and Medicare. An employer normally pays half, so when you work for yourself you pay both halves: 15.3 percent on most of your profit, on top of income tax."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="./">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="7" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11h20" stroke="currentColor" stroke-width="2"/><rect x="14" y="13" width="9" height="9" rx="2" fill="#c94f22"/></svg>
+    1099 Set-Aside
+  </a>
+  <nav><a href="#tracker">Tracker</a><a href="#faq">Questions</a><a href="#guides">Guides</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>How much should I put aside for taxes?</h1>
+      <p>If an app or a client pays you, nobody is holding back tax for you. Tell us roughly what you make and we'll show what to set aside from each payout, and when it's due.</p>
+      <p class="quiet">Takes about a minute. Nothing you type leaves your browser.</p>
+      <a class="btn" href="#ask">Work out my number</a>
+    </div>
+    <figure class="art hero-art"><img src="img/hero-w.webp" width="1200" height="900" alt="A delivery rider sitting on a curb next to their bike, checking their phone and dropping a few bills into a jar."></figure>
+  </section>
+
+  <section class="tool" aria-label="Tax set-aside calculator">
+    <form class="ask" id="ask" onsubmit="return false" tabindex="-1">
+      <div class="q">
+        <span class="lbl" id="l-work">How do you make money?</span>
+        <div class="chips" role="group" aria-labelledby="l-work" id="work">
+          <button type="button" class="chip" data-w="drive">Driving or delivery</button>
+          <button type="button" class="chip" data-w="free" aria-pressed="true">Freelance work</button>
+          <button type="button" class="chip" data-w="sell">Selling online</button>
+          <button type="button" class="chip" data-w="create">Making content</button>
+          <button type="button" class="chip" data-w="other">Something else</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="earn" id="earn-label">About how much do you get paid?</label>
+        <div class="money">
+          <div class="field"><span>$</span><input id="earn" name="earn" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="earn-help"></div>
+          <div class="seg" role="group" aria-label="Per" id="per">
+            <button type="button" data-p="52">a week</button>
+            <button type="button" data-p="12" aria-pressed="true">a month</button>
+            <button type="button" data-p="1">a year</button>
+          </div>
+        </div>
+        <input type="range" id="slide" min="0" max="20000" step="50" value="5000" aria-label="Drag to change how much you get paid">
+        <p class="help" id="earn-help">Money that lands in your account. A rough number is fine.</p>
+      </div>
+
+      <div class="q">
+        <label for="cost" id="cost-label">And what do you spend to do the work?</label>
+        <div class="field" style="max-width:220px"><span>$</span><input id="cost" name="cost" inputmode="numeric" autocomplete="off" value="0"></div>
+        <p class="help" id="cost-help">Software, supplies, fees, the business part of your phone. Same time period as above.</p>
+      </div>
+
+      <details class="more" id="more">
+        <summary>More details (job, filing status, tax year)</summary>
+        <div class="grid2">
+          <div class="small"><label for="status">Filing status</label>
+            <select id="status" name="status"><option value="single">Single</option><option value="mfj">Married, filing together</option></select></div>
+          <div class="small"><label for="year">Tax year</label>
+            <select id="year" name="year"><option value="2027">2027</option><option value="2026">2026</option></select></div>
+          <div class="small"><label for="wages">Pay from a regular job this year (W-2)</label>
+            <input id="wages" name="wages" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+          <div class="small"><label for="withheld">Tax your job already took out</label>
+            <input id="withheld" name="withheld" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+          <div class="small"><label for="priorTax">Last year's total tax, if you know it</label>
+            <input id="priorTax" name="priorTax" inputmode="numeric" placeholder="Leave blank if not sure" autocomplete="off"></div>
+          <div class="small" style="align-self:end">
+            <label class="check"><input type="checkbox" id="highIncome"> Last year's income (AGI) was over $150,000</label>
+            <label class="check"><input type="checkbox" id="qbi" checked> Include the 20% small-business deduction</label>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <div class="answer" aria-live="polite">
+      <p class="big" id="big">Put aside about <b>20¢</b> of every dollar.</p>
+      <p class="sub num" id="sub">That's about $3,000 every three months.</p>
+      <p class="honest">An estimate of federal tax, not a bill. State tax isn't included.</p>
+
+      <div class="payout">
+        <p id="payout-line">When a $1,000 payment comes in:</p>
+        <div class="bar" role="img" id="bar" aria-label="">
+          <div class="k" id="bar-k">Keep $800</div><div class="a" id="bar-a">$200</div>
+        </div>
+        <div class="legend"><span>Yours to spend</span><span>Move to a tax savings account</span></div>
+      </div>
+
+      <p class="alert" id="alert" hidden></p>
+      <ul class="dates" id="dates"></ul>
+
+      <details class="how">
+        <summary>See how we got this</summary>
+        <ol id="steps"></ol>
+      </details>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="copy">Copy my plan</button>
+        <span class="copied" id="copied" hidden>Copied. Paste it into your notes.</span>
+      </div>
+      <p class="soft">Want one place to log payouts and see this number update as you go? <a href="#tracker">The $9 tracker does that.</a></p>
+    </div>
+  </section>
+
+  <section class="band two flip" id="dates-band">
+    <figure class="art"><img src="img/calendar-w.webp" width="640" height="640" loading="lazy" alt="A paper calendar on a fridge door with four days circled in orange."></figure>
+    <div>
+      <h2>Four dates worth putting on the fridge</h2>
+      <p>Estimated tax is paid four times a year. Miss one and the IRS adds a penalty that works like interest, so it's worth knowing them.</p>
+      <ul class="fridge" id="fridge"></ul>
+      <p><button type="button" class="ghost" id="ics">Add all four to my calendar</button> <span class="copied" id="ics-msg" hidden></span></p>
+      <p class="note">You can pay online at irs.gov/payments with IRS Direct Pay. It's free and takes a few minutes.</p>
+    </div>
+  </section>
+
+  <section class="band two" id="tracker">
+    <div>
+      <h2>The tracker, for when you want this every month</h2>
+      <p>The calculator gives you a number today. The tracker keeps it right all year. You log what comes in and what you spend, and it tells you what each quarterly payment should be.</p>
+      <ul class="ticks">
+        <li>Works in Excel, and in Google Sheets through File, then Import</li>
+        <li>Income and expense logs that sort themselves into quarters</li>
+        <li>The same math as this page, with 2026 and 2027 tax rates</li>
+        <li>A payments sheet with all four due dates, so you can tick them off</li>
+        <li>One download, yours to keep, no subscription</li>
+      </ul>
+      <p><span class="price">$9</span> <a class="btn" href="https://claudebloom48.gumroad.com/l/tax-tracker-2027" rel="noopener">Get the tracker</a></p>
+      <p class="note">Federal estimates only, like this page. It's a planning tool, not tax software.</p>
+    </div>
+    <div>
+    <figure class="art"><img src="img/desk-w.webp" width="640" height="640" loading="lazy" alt="Someone working on a spreadsheet at their kitchen table while a cat sleeps next to the laptop."></figure>
+    <div class="sheet">
+      <table>
+        <caption>The Payments sheet, filled with example numbers.</caption>
+        <thead><tr><th>Quarter</th><th>Due</th><th>Suggested</th><th>Paid</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>Apr 15, 2027</td><td>$2,995</td><td>$2,995</td></tr>
+          <tr><td>Q2</td><td>Jun 15, 2027</td><td>$2,995</td><td>$3,100</td></tr>
+          <tr><td>Q3</td><td>Sep 15, 2027</td><td>$2,995</td><td></td></tr>
+          <tr><td>Q4</td><td>Jan 18, 2028</td><td>$2,995</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <h2>Questions people ask</h2>
+
+    <h3>About the tax</h3>
+    <details><summary>How much should I set aside if I'm a freelancer?</summary>
+      <p>For many people the federal part lands somewhere around 15 to 30 percent of profit, and state tax adds more in most states. Your own number depends on your profit, filing status and any job income. That's what the calculator above works out.</p></details>
+    <details><summary>Do I pay tax on money I got in cash or through Venmo?</summary>
+      <p>Yes. Business income is taxable however it reaches you. Keep a simple record of what came in, even if it's just a note on your phone.</p></details>
+    <details><summary>What if I never got a 1099?</summary>
+      <p>You still owe tax on that income. A 1099 only reports the payment to the IRS. Small amounts often come without one, and they still count.</p></details>
+    <details><summary>Why is it so much more than my friends with regular jobs pay?</summary>
+      <p>Two reasons. You pay self-employment tax, which is Social Security and Medicare, and you pay both the worker's half and the employer's half: 15.3 percent on most of your profit. And nobody takes it out as you go, so it arrives as one big bill unless you set it aside.</p></details>
+    <details><summary>Can I deduct my car, phone or laptop?</summary>
+      <p>Usually the business share of them, yes. If you drive for work, the IRS mileage rate is often the simplest way. Keep receipts and a mileage log. A tax pro can tell you what fits your situation.</p></details>
+    <details><summary>Do I owe anything if I made very little?</summary>
+      <p>Self-employment tax starts once your profit for the year reaches $400. Income tax depends on your total income, and many people with small side income owe little or none.</p></details>
+
+    <h3>About deadlines</h3>
+    <details><summary>When are quarterly taxes due?</summary>
+      <p>For 2027 income: April 15, 2027, June 15, 2027, September 15, 2027 and January 18, 2028. The last payment for 2026 income is due January 15, 2027.</p></details>
+    <details><summary>Do I actually have to pay four times a year?</summary>
+      <p>If you expect to owe $1,000 or more for the year after any job withholding, the IRS expects payments through the year. If you don't, you can usually just pay when you file.</p></details>
+    <details><summary>What happens if I miss one?</summary>
+      <p>You may owe a penalty, which works like interest on the late amount. It's usually small if you catch up soon, so pay as soon as you notice rather than waiting.</p></details>
+    <details><summary>My income goes up and down. What do I do?</summary>
+      <p>Use your best guess for the year, and come back when things change. Putting aside a percentage of each payout, instead of a fixed amount, handles ups and downs on its own.</p></details>
+
+    <h3>About this site</h3>
+    <details><summary>Does this include state tax?</summary>
+      <p>No, only federal tax. Most states with an income tax also expect estimated payments, so put a bit more aside if your state has one.</p></details>
+    <details><summary>Is this tax advice?</summary>
+      <p>No. It's a planning estimate built on the IRS's published rates. Your actual return can come out higher or lower. For your exact situation, talk to a CPA or an enrolled agent.</p></details>
+    <details><summary>Do you save what I type?</summary>
+      <p>No. Everything is worked out in your browser. There's no account and nothing is sent anywhere.</p></details>
+  </section>
+
+  <section class="band guides" id="guides">
+    <figure class="art"><img src="img/craft-w.webp" width="640" height="640" loading="lazy" alt="Hands wrapping a handmade mug in tissue paper next to a shipping box, with a phone on a tripod behind."></figure>
+    <div>
+    <h2>Guides for your kind of work</h2>
+    <p>Every job has its own costs and quirks. Pick yours for a plain-English walk-through with a worked example.</p>
+    <ul class="jobs">
+      <li><a href="./guides/how-to-calculate-quarterly-taxes-2027.html">How the math works, step by step</a></li>
+      <li><a href="./guides/doordash-uber-drivers.html">DoorDash and Uber drivers</a></li>
+      <li><a href="./guides/instacart-shoppers.html">Instacart shoppers</a></li>
+      <li><a href="./guides/freelance-designers-writers.html">Designers and writers</a></li>
+      <li><a href="./guides/freelance-developers.html">Developers and contractors</a></li>
+      <li><a href="./guides/content-creators.html">YouTubers and creators</a></li>
+      <li><a href="./guides/etsy-sellers.html">Etsy sellers</a></li>
+      <li><a href="./guides/photographers.html">Photographers</a></li>
+      <li><a href="./guides/videographers.html">Videographers</a></li>
+      <li><a href="./guides/musicians.html">Musicians</a></li>
+      <li><a href="./guides/tutors.html">Tutors</a></li>
+      <li><a href="./guides/personal-trainers.html">Personal trainers</a></li>
+      <li><a href="./guides/hair-stylists-booth-renters.html">Hair stylists and booth renters</a></li>
+      <li><a href="./guides/house-cleaners.html">House cleaners</a></li>
+      <li><a href="./guides/dog-walkers-pet-sitters.html">Dog walkers and pet sitters</a></li>
+      <li><a href="./guides/landscapers.html">Landscapers</a></li>
+      <li><a href="./guides/virtual-assistants.html">Virtual assistants</a></li>
+      <li><a href="./guides/translators.html">Translators</a></li>
+      <li><a href="./guides/consultants.html">Consultants</a></li>
+      <li><a href="./guides/therapists-private-practice.html">Therapists in private practice</a></li>
+      <li><a href="./guides/real-estate-agents.html">Real estate agents</a></li>
+    </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>An independent site, not a tax firm and not the IRS. Tax rates come from the IRS's published figures for 2026 and 2027. Federal estimates only, not tax advice.</p>
+    <p><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./disclaimer.html">Disclaimer</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const DATA = {
+    2026: { wageBase: 184500,
+      single: { std: 16100, br: [[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]] },
+      mfj:    { std: 32200, br: [[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]] },
+      dues: ["2026-04-15","2026-06-15","2026-09-15","2027-01-15"] },
+    2027: { wageBase: 192300,
+      single: { std: 16600, br: [[0,.10],[12800,.12],[52025,.22],[109125,.24],[208325,.32],[264550,.35],[661375,.37]] },
+      mfj:    { std: 33200, br: [[0,.10],[25600,.12],[104050,.22],[218250,.24],[416650,.32],[529100,.35],[793650,.37]] },
+      dues: ["2027-04-15","2027-06-15","2027-09-15","2028-01-18"] }
+  };
+  const WORK = {
+    drive:  { pay: "your next payout from the app", earn: "About how much do the apps pay you?", cost: "And what does the work cost you?", help: "Gas, repairs, phone plan, insulated bags. Many drivers use the IRS mileage rate instead; put that total here.", ex: 250 },
+    free:   { pay: "a client pays you", earn: "About how much do clients pay you?", cost: "And what do you spend to do the work?", help: "Software, equipment, coworking, fees, the business part of your phone. Same time period as above.", ex: 1000 },
+    sell:   { pay: "a payout from your shop lands", earn: "About how much do your sales bring in?", cost: "And what do you spend to sell?", help: "Materials, shipping, platform and listing fees, packaging. Same time period as above.", ex: 500 },
+    create: { pay: "a brand deal or ad payout comes in", earn: "About how much do you earn from content?", cost: "And what do you spend making it?", help: "Gear, editing software, props, travel for shoots. Same time period as above.", ex: 1000 },
+    other:  { pay: "a payment comes in", earn: "About how much do you get paid?", cost: "And what do you spend to do the work?", help: "Anything you buy mainly for the work. Same time period as above.", ex: 1000 }
+  };
+  const $ = id => document.getElementById(id);
+  let work = "free", per = 12;
+
+  const money = x => (x < 0 ? "-$" : "$") + Math.round(Math.abs(x)).toLocaleString("en-US");
+  const val = id => { const n = parseFloat(String($(id).value).replace(/[^0-9.]/g, "")); return isFinite(n) ? n : 0; };
+
+  function progressive(t, br) {
+    let tax = 0;
+    br.forEach(([lo, r], i) => { const hi = i + 1 < br.length ? br[i + 1][0] : Infinity; if (t > lo) tax += (Math.min(t, hi) - lo) * r; });
+    return tax;
+  }
+
+  function calc(p) {
+    const y = DATA[p.year], st = y[p.status];
+    const net = Math.max(0, p.net), wages = Math.max(0, p.wages);
+    let seBase = net * 0.9235; if (seBase < 400) seBase = 0;
+    const ss = 0.124 * Math.min(seBase, Math.max(0, y.wageBase - wages));
+    const med = 0.029 * seBase;
+    const addl = 0.009 * Math.max(0, seBase - Math.max(0, (p.status === "mfj" ? 250000 : 200000) - wages));
+    const seTax = ss + med, half = seTax / 2;
+    const agi = net + wages - half;
+    const tiPre = Math.max(0, agi - st.std);
+    const qbi = p.qbi ? 0.2 * Math.min(Math.max(0, net - half), tiPre) : 0;
+    const taxable = Math.max(0, tiPre - qbi);
+    const income = progressive(taxable, st.br);
+    const total = income + seTax + addl;
+    const owe = Math.max(0, total - Math.max(0, p.withheld));
+    let safe = null;
+    if (p.prior !== null) safe = Math.max(0, Math.min(0.9 * total, p.prior * (p.high ? 1.1 : 1)) - Math.max(0, p.withheld)) / 4;
+    return { net, seBase, ss, med, addl, seTax, half, agi, std: st.std, qbi, taxable, income, total, owe, safe, dues: y.dues };
+  }
+
+  const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  const daysTo = iso => Math.round((new Date(iso + "T00:00:00") - today()) / 864e5);
+
+  let plan = "";
+  function render() {
+    const yearly = val("earn") * per, costs = val("cost") * per;
+    const p = { year: $("year").value, status: $("status").value, net: yearly - costs, wages: val("wages"), withheld: val("withheld"),
+      prior: $("priorTax").value.trim() === "" ? null : val("priorTax"), high: $("highIncome").checked, qbi: $("qbi").checked };
+    const r = calc(p);
+    const w = WORK[work];
+    // share of each business dollar to put aside: the extra tax the side income causes, minus any withholding beyond the job's own tax
+    const rate = r.net > 0 ? Math.min(0.6, r.owe / r.net) : 0;
+    const cents = Math.round(rate * 100);
+    const q = r.owe / 4;
+
+    if (r.net <= 0) {
+      $("big").innerHTML = "Enter what you earn to see your number.";
+      $("sub").textContent = yearly > 0 ? "Your costs are as high as what you earn, so there's no profit to tax yet." : "Your number will show up here.";
+    } else if (r.owe < 1) {
+      $("big").innerHTML = "You likely owe <b>nothing</b> extra.";
+      $("sub").textContent = "Your job withholding or deductions cover it. Check again if your income goes up.";
+    } else {
+      $("big").innerHTML = `Put aside about <b>${cents}¢</b> of every dollar.`;
+      $("sub").textContent = `That's about ${money(q)} every three months, or ${money(r.owe)} for the year.`;
+    }
+    const ex = w.ex, aside = Math.round(ex * rate);
+    $("payout-line").textContent = `When ${w.pay}, say ${money(ex)}:`;
+    $("bar-k").style.width = (100 - cents) + "%"; $("bar-a").style.width = cents + "%";
+    $("bar-k").textContent = "Keep " + money(ex - aside);
+    $("bar-a").textContent = cents >= 9 ? money(aside) : "";
+    $("bar").setAttribute("aria-label", `Of ${money(ex)}, keep ${money(ex - aside)} and put aside ${money(aside)}`);
+
+    $("earn-label").textContent = w.earn; $("cost-label").textContent = w.cost; $("cost-help").textContent = w.help;
+
+    // due dates for the chosen year
+    let nextSet = false;
+    $("dates").innerHTML = r.dues.map((d, i) => {
+      const n = daysTo(d); let cls = "", extra = "";
+      if (n < 0) { cls = "past"; extra = "passed"; }
+      else if (!nextSet) { nextSet = true; cls = "next"; extra = n === 0 ? "today" : `in ${n} day${n === 1 ? "" : "s"}`; }
+      return `<li class="${cls}"><b>${fmtDate(d)}</b>${r.owe > 0 ? money(q) : "Payment " + (i + 1)}${extra ? " · " + extra : ""}</li>`;
+    }).join("");
+    const jan = daysTo("2027-01-15");
+    $("alert").hidden = !(p.year === "2027" && jan >= 0);
+    if (!$("alert").hidden) $("alert").textContent = `Earned money in 2026 too? The last 2026 payment is due Jan 15, 2027, ${jan === 0 ? "today" : "in " + jan + " day" + (jan === 1 ? "" : "s")}. Switch the tax year to 2026 under More details to see it.`;
+
+    const steps = [
+      ["Profit for the year (paid minus costs)", money(r.net)],
+      ["Part that self-employment tax applies to (92.35%)", money(r.seBase)],
+      ["Social Security, 12.4%", money(r.ss)],
+      ["Medicare, 2.9%", money(r.med)],
+      ["Half of that comes off your income", "−" + money(r.half)],
+      ["Standard deduction", "−" + money(r.std)],
+      ["Small-business (QBI) deduction", r.qbi ? "−" + money(r.qbi) : "not used"],
+      ["Income that's taxed", money(r.taxable)],
+      ["Federal income tax on it", money(r.income)],
+    ];
+    if (r.addl > 0) steps.push(["Additional Medicare tax", money(r.addl)]);
+    if (p.withheld > 0) steps.push(["Minus tax your job already took out", "−" + money(p.withheld)]);
+    steps.push(["Left to pay for the year", money(r.owe)]);
+    if (r.safe !== null) steps.push(["Safe minimum per payment, based on last year (avoids the penalty)", money(r.safe)]);
+    $("steps").innerHTML = steps.map(([a, b]) => `<li>${a} <span>${b}</span></li>`).join("");
+
+    plan = `My tax set-aside plan (${p.year}, federal estimate)\n` +
+      (r.owe > 0 ? `Put aside about ${cents}¢ of every dollar I earn.\nQuarterly payment: about ${money(q)}. Year total: about ${money(r.owe)}.\n` : "No extra federal tax expected right now.\n") +
+      `Due dates: ${r.dues.map(fmtDate).join(", ")}.\nPay at irs.gov/payments. Estimate from 1099 Set-Aside, not tax advice.`;
+  }
+
+  // inputs
+  function setEarn(n, fromSlider) {
+    if (!fromSlider) $("slide").value = Math.min(n, +$("slide").max);
+    else $("earn").value = n.toLocaleString("en-US");
+    render();
+  }
+  $("earn").addEventListener("input", () => setEarn(val("earn"), false));
+  $("earn").addEventListener("blur", () => { $("earn").value = val("earn").toLocaleString("en-US"); });
+  $("slide").addEventListener("input", () => setEarn(+$("slide").value, true));
+  ["cost", "wages", "withheld", "priorTax"].forEach(id => $(id).addEventListener("input", render));
+  ["status", "year", "qbi", "highIncome"].forEach(id => $(id).addEventListener("change", render));
+
+  const SL = { 52: [5000, 25], 12: [20000, 50], 1: [250000, 500] };
+  $("per").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const old = per; per = +b.dataset.p;
+    $("per").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    // keep the same yearly amount, shown in the new period
+    const conv = v => Math.round(v * old / per);
+    $("earn").value = conv(val("earn")).toLocaleString("en-US");
+    $("cost").value = conv(val("cost")).toLocaleString("en-US");
+    $("slide").max = SL[per][0]; $("slide").step = SL[per][1];
+    setEarn(val("earn"), false);
+  });
+  $("work").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    work = b.dataset.w;
+    $("work").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (work === "drive" && per === 12) $("per").querySelector('[data-p="52"]').click(); else render();
+  });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(plan); $("copied").hidden = false; setTimeout(() => $("copied").hidden = true, 2500); }
+    catch { $("copied").textContent = "Couldn't copy here. Select the numbers and copy them instead."; $("copied").hidden = false; }
+  });
+
+  // fridge list + calendar file for the chosen year
+  function fridge() {
+    const y = $("year").value, d = DATA[y].dues;
+    $("fridge").innerHTML = d.map((iso, i) => {
+      const n = daysTo(iso);
+      return `<li${n < 0 ? ' class="past"' : ""}><b>${new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</b> <span>${["first", "second", "third", "last"][i]} payment for ${y}${n >= 0 ? `, ${n === 0 ? "today" : "in " + n + " days"}` : ", passed"}</span></li>`;
+    }).join("");
+  }
+  $("year").addEventListener("change", fridge); fridge();
+  $("ics").addEventListener("click", () => {
+    if (window.claude) { $("ics-msg").textContent = "This preview can't save files. The button works on the live site."; $("ics-msg").hidden = false; return; }
+    const y = $("year").value, stamp = "20261218T000000Z";
+    const ev = DATA[y].dues.map((iso, i) => { const d = iso.replace(/-/g, ""); return `BEGIN:VEVENT\r\nUID:setaside-${y}-${i + 1}@1099setaside\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\nSUMMARY:Quarterly estimated tax payment ${i + 1} of 4 (${y})\r\nDESCRIPTION:Pay at irs.gov/payments. Check your amount at 1099 Set-Aside.\r\nBEGIN:VALARM\r\nTRIGGER:-P7D\r\nACTION:DISPLAY\r\nDESCRIPTION:Estimated tax due in a week\r\nEND:VALARM\r\nEND:VEVENT`; }).join("\r\n");
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//1099 Set-Aside//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`;
+    try {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      a.download = `estimated-tax-dates-${y}.ics`; document.body.appendChild(a); a.click(); a.remove();
+      $("ics-msg").textContent = "Downloaded. Open the file to add the dates, each with a reminder a week before.";
+    } catch { $("ics-msg").textContent = "Your browser blocked the download here."; }
+    $("ics-msg").hidden = false;
+  });
+
+  // keep typed values across reloads of this page in the same tab
+  const h = window.claude?.hot;
+  h?.snapshot?.(() => ({ work, per, f: ["earn","cost","wages","withheld","priorTax","status","year"].map(i => $(i).value), c: [$("qbi").checked, $("highIncome").checked] }));
+  const boot = d => {
+    if (d && d.f) {
+      ["earn","cost","wages","withheld","priorTax","status","year"].forEach((i, k) => $(i).value = d.f[k]);
+      $("qbi").checked = d.c[0]; $("highIncome").checked = d.c[1];
+      work = d.work || work;
+      $("work").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.w === work));
+      if (d.per) { per = d.per; $("per").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.p === per)); $("slide").max = SL[per][0]; $("slide").step = SL[per][1]; }
+      $("slide").value = val("earn");
+    }
+    render();
+  };
+  h?.ready ? h.ready(boot) : boot(h?.data);
+}
+</script>
+</body>
+</html>
