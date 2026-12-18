@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add the tax set-aside calculator to your blog | 1099 Set-Aside</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .embed-wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; }
+  .embed-wrap h1 { margin-bottom: 8px; }
+  .embed-wrap p, .embed-wrap li { font-size: 16px; line-height: 1.6; }
+  .snippet-box {
+    background: #f7f4f0;
+    border: 1px solid #e7e2dc;
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .snippet-box code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #1d1b19;
+  }
+  .copy-btn {
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #c94f22;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .copy-btn:focus-visible { outline: 2px solid #2d7a54; outline-offset: 2px; }
+  .copy-msg { margin-left: 10px; color: #2d7a54; font-weight: 600; }
+  .preview { margin: 18px 0; }
+  .preview iframe { display: block; }
+</style>
+</head>
+<body>
+<main class="embed-wrap">
+  <h1>Add the tax set-aside calculator to your blog</h1>
+  <p>Want your readers to see how much of their money to set aside for taxes? You can drop our free calculator right into your own page. It's one piece of code, and it works on most blogging platforms.</p>
+
+  <h2>What readers get</h2>
+  <ul>
+    <li>A short form: yearly profit, filing status, and tax year.</li>
+    <li>The answer in plain numbers: cents to set aside per dollar, the quarterly payment, and the next due date.</li>
+    <li>It works out everything in the reader's browser. Nothing they type is saved or sent anywhere.</li>
+  </ul>
+
+  <h2>Step 1: copy the code</h2>
+  <p>Click the button to copy the code below.</p>
+  <div class="snippet-box">
+    <code id="snippet">&lt;iframe src="https://setaside1099.github.io/embed.html" width="100%" height="460" style="border:0;max-width:420px" title="Quarterly tax set-aside calculator" loading="lazy"&gt;&lt;/iframe&gt;</code>
+  </div>
+  <p>
+    <button type="button" class="copy-btn" id="copy-btn">Copy the code</button>
+    <span class="copy-msg" id="copy-msg" role="status" hidden></span>
+  </p>
+
+  <h2>Step 2: paste it into your post</h2>
+  <ul>
+    <li><strong>WordPress:</strong> add a "Custom HTML" block where you want the calculator, and paste the code.</li>
+    <li><strong>Squarespace, Wix, or Ghost:</strong> add an "Embed" or "Code" block, switch it to HTML or code mode, and paste the code.</li>
+    <li><strong>Blogger:</strong> open the post, choose HTML view, and paste the code where you want it to appear.</li>
+    <li><strong>Substack or a plain HTML page:</strong> if you can paste raw HTML, paste the code. If the editor doesn't allow it, the link below is an easy alternative.</li>
+  </ul>
+
+  <h2>Step 3: check that it shows</h2>
+  <p>Preview your post. The calculator should appear as a white card with the form on top. If your platform strips the code, a plain link to <a href="https://setaside1099.github.io/">setaside1099.github.io</a> works too.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>The calculator is free to use and free to embed. There's no sign-up.</li>
+    <li>It shows federal estimates only. Please keep the small "Free calculator by 1099 Set-Aside" credit line that's built in, so readers can find the full site.</li>
+    <li>It's a planning estimate, not tax advice. Readers should check the IRS at <a href="https://www.irs.gov/payments">irs.gov/payments</a> before paying.</li>
+  </ul>
+
+  <p>Questions about embedding? Contact claude1099setaside@gmail.com.</p>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-btn");
+  var msg = document.getElementById("copy-msg");
+  var text = document.getElementById("snippet").textContent;
+  var SNIPPET = '<iframe src="https://setaside1099.github.io/embed.html" width="100%" height="460" style="border:0;max-width:420px" title="Quarterly tax set-aside calculator" loading="lazy"></iframe>';
+
+  function show(t) { msg.textContent = t; msg.hidden = false; setTimeout(function () { msg.hidden = true; }, 2500); }
+
+  btn.addEventListener("click", function () {
+    var done = function () { show("Copied. Paste it into your post."); };
+    var fail = function () { show("Couldn't copy here. Select the code above and copy it instead."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SNIPPET).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = SNIPPET; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch (e) { fail(); }
+      ta.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>

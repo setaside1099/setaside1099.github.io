@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly tax set-aside calculator | 1099 Set-Aside</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1d1b19;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .card {
+    box-sizing: border-box;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e7e2dc;
+    border-radius: 12px;
+    padding: 18px 18px 14px;
+  }
+  h1 { font-size: 17px; margin: 0 0 12px; font-weight: 700; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #4a4540; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; min-width: 0; }
+  .field { display: flex; align-items: center; border: 1px solid #cfc8c0; border-radius: 8px; background: #fff; }
+  .field span { padding: 0 0 0 10px; color: #6b645d; }
+  input, select {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 9px 10px;
+    border: 1px solid #cfc8c0;
+    border-radius: 8px;
+    background: #fff;
+    color: #1d1b19;
+  }
+  .field input { border: 0; }
+  input:focus, select:focus { outline: 2px solid #c94f22; outline-offset: 1px; }
+  .result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f7f4f0;
+  }
+  .big { font-size: 20px; font-weight: 700; margin: 0 0 4px; color: #2d7a54; }
+  .big b { color: #2d7a54; }
+  .line { margin: 6px 0 0; font-size: 14px; }
+  .line strong { color: #1d1b19; }
+  .due { margin-top: 10px; font-size: 14px; color: #1d1b19; }
+  .due b { color: #c94f22; }
+  .note { margin: 10px 0 0; font-size: 12px; color: #6b645d; }
+  .foot { margin: 12px 0 0; font-size: 12px; text-align: center; }
+  .foot a { color: #c94f22; text-decoration: none; font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>How much should I set aside for taxes?</h1>
+
+  <label for="profit">Yearly profit (paid minus costs)</label>
+  <div class="field"><span>$</span><input id="profit" inputmode="numeric" autocomplete="off" value="60,000"></div>
+
+  <div class="row">
+    <div>
+      <label for="status">Filing status</label>
+      <select id="status">
+        <option value="single">Single</option>
+        <option value="mfj">Married, filing together</option>
+      </select>
+    </div>
+    <div>
+      <label for="year">Tax year</label>
+      <select id="year">
+        <option value="2027">2027</option>
+        <option value="2026">2026</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <p class="big" id="big"></p>
+    <p class="line" id="quarter"></p>
+    <p class="due" id="due"></p>
+    <p class="note">Federal estimate only, not tax advice. State tax isn't included. Pay at irs.gov/payments.</p>
+  </div>
+
+  <p class="foot"><a href="https://setaside1099.github.io/" target="_blank" rel="noopener">Free calculator by 1099 Set-Aside</a></p>
+</div>
+
+<script>
+(function () {
+  const DATA = {
+    2026: { wageBase: 184500,
+      single: { std: 16100, br: [[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]] },
+      mfj:    { std: 32200, br: [[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]] },
+      dues: ["2026-04-15","2026-06-15","2026-09-15","2027-01-15"] },
+    2027: { wageBase: 192300,
+      single: { std: 16600, br: [[0,.10],[12800,.12],[52025,.22],[109125,.24],[208325,.32],[264550,.35],[661375,.37]] },
+      mfj:    { std: 33200, br: [[0,.10],[25600,.12],[104050,.22],[218250,.24],[416650,.32],[529100,.35],[793650,.37]] },
+      dues: ["2027-04-15","2027-06-15","2027-09-15","2028-01-18"] }
+  };
+
+  const $ = id => document.getElementById(id);
+
+  const money = x => (x < 0 ? "-$" : "$") + Math.round(Math.abs(x)).toLocaleString("en-US");
+  const money2 = x => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const val = id => { const n = parseFloat(String($(id).value).replace(/[^0-9.]/g, "")); return isFinite(n) ? n : 0; };
+
+  function progressive(t, br) {
+    let tax = 0;
+    br.forEach(([lo, r], i) => { const hi = i + 1 < br.length ? br[i + 1][0] : Infinity; if (t > lo) tax += (Math.min(t, hi) - lo) * r; });
+    return tax;
+  }
+
+  function calc(p) {
+    const y = DATA[p.year], st = y[p.status];
+    const net = Math.max(0, p.net), wages = Math.max(0, p.wages);
+    let seBase = net * 0.9235; if (seBase < 400) seBase = 0;
+    const ss = 0.124 * Math.min(seBase, Math.max(0, y.wageBase - wages));
+    const med = 0.029 * seBase;
+    const addl = 0.009 * Math.max(0, seBase - Math.max(0, (p.status === "mfj" ? 250000 : 200000) - wages));
+    const seTax = ss + med, half = seTax / 2;
+    const agi = net + wages - half;
+    const tiPre = Math.max(0, agi - st.std);
+    const qbi = p.qbi ? 0.2 * Math.min(Math.max(0, net - half), tiPre) : 0;
+    const taxable = Math.max(0, tiPre - qbi);
+    const income = progressive(taxable, st.br);
+    const total = income + seTax + addl;
+    const owe = Math.max(0, total - Math.max(0, p.withheld));
+    return { net, seBase, ss, med, addl, seTax, half, agi, std: st.std, qbi, taxable, income, total, owe, dues: y.dues };
+  }
+
+  const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  const daysTo = iso => Math.round((new Date(iso + "T00:00:00") - today()) / 864e5);
+
+  function render() {
+    const profit = val("profit");
+    const p = { year: $("year").value, status: $("status").value, net: profit, wages: 0, withheld: 0, qbi: true };
+    const r = calc(p);
+
+    // share of each dollar to put aside, same method as the main calculator
+    const rate = r.net > 0 ? Math.min(0.6, r.owe / r.net) : 0;
+    const cents = Math.round(rate * 100);
+    const q = r.owe / 4;
+
+    if (r.net <= 0) {
+      $("big").textContent = "Enter your yearly profit to see your number.";
+      $("quarter").textContent = "";
+    } else if (r.owe < 1) {
+      $("big").innerHTML = "You likely owe <b>nothing</b> extra.";
+      $("quarter").textContent = "Your deductions cover the estimate for this profit.";
+    } else {
+      $("big").innerHTML = `Put aside about <b>${cents}¢</b> of every dollar.`;
+      $("quarter").innerHTML = `Quarterly payment: <strong>${money2(q)}</strong> (year total about ${money(r.owe)})`;
+    }
+
+    // next due date that hasn't passed yet
+    const next = r.dues.find(d => daysTo(d) >= 0);
+    if (next) {
+      const n = daysTo(next);
+      const when = n === 0 ? "today" : `in ${n} day${n === 1 ? "" : "s"}`;
+      $("due").innerHTML = `Next due: <b>${fmtDate(next)}</b> (${when})`;
+    } else {
+      $("due").textContent = "All payment dates for this tax year have passed.";
+    }
+  }
+
+  ["profit"].forEach(id => $(id).addEventListener("input", render));
+  ["status", "year"].forEach(id => $(id).addEventListener("change", render));
+  $("profit").addEventListener("blur", () => { $("profit").value = val("profit").toLocaleString("en-US"); });
+
+  render();
+})();
+</script>
+</body>
+</html>
